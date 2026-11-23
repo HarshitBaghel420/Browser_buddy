@@ -1,0 +1,36 @@
+# Dependency directories
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build / output directories
+dist/
+build/
+out/
+graphify-out/
+
+# Cache directories
+**/cache/
+.cache/
+*.cache
+
+# Graphify build / state artifacts
+.graphify_*
+graph.json
+graph.html
+GRAPH_REPORT.md
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

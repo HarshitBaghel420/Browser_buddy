@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TabPulse — Memory &amp; Tab Dashboard</title>
+    <link rel="icon" href="../icons/icon48.png" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-icon" src="../icons/icon48.png" alt="" width="34" height="34" />
+          <div class="brand-copy">
+            <p class="eyebrow">TabPulse</p>
+            <h1>Memory &amp; Tab Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="live" title="Auto-refreshes as tabs change">
+            <span class="live-dot" aria-hidden="true"></span>
+            Live
+          </span>
+          <button type="button" id="btnRefresh" class="icon-btn" title="Refresh now" aria-label="Refresh now">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+              <path d="M20.5 4v6h-6" />
+            </svg>
+          </button>
+          <button type="button" id="btnGroup" class="btn btn--ghost">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="7.5" height="7.5" rx="1.8" />
+              <rect x="13.5" y="4" width="7.5" height="7.5" rx="1.8" />
+              <rect x="3" y="14.5" width="7.5" height="5.5" rx="1.8" />
+              <rect x="13.5" y="14.5" width="7.5" height="5.5" rx="1.8" />
+            </svg>
+            Group Same Tabs
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <section class="summary" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle" class="sr-only">Summary</h2>
+        <div class="metrics">
+          <article class="metric metric--total">
+            <span class="metric-label">Total tabs</span>
+            <strong class="metric-value" id="mTotal">&ndash;</strong>
+            <span class="metric-sub" id="mTotalSub">&ndash;</span>
+          </article>
+          <article class="metric metric--active">
+            <span class="metric-label">Active tabs</span>
+            <strong class="metric-value" id="mActive">&ndash;</strong>
+            <span class="metric-sub" id="mActiveSub">&ndash;</span>
+          </article>
+          <article class="metric metric--frozen">
+            <span class="metric-label">Frozen tabs</span>
+            <strong class="metric-value" id="mFrozen">&ndash;</strong>
+            <span class="metric-sub" id="mFrozenSub">&ndash;</span>
+          </article>
+          <article class="metric metric--ram">
+            <span class="metric-label">Est. RAM in use</span>
+            <strong class="metric-value" id="mRam">&ndash;</strong>
+            <span class="metric-sub" id="mRamSub">&ndash;</span>
+          </article>
+          <article class="metric metric--saved">
+            <span class="metric-label">Est. RAM saved</span>
+            <strong class="metric-value" id="mSaved">&ndash;</strong>
+            <span class="metric-sub" id="mSavedSub">&ndash;</span>
+          </article>
+        </div>
+        <div class="summary-bar">
+          <p class="summary-note" id="summaryNote">Reading your tabs&hellip;</p>
+          <div class="summary-actions">
+            <button type="button" id="btnDuplicates" class="btn btn--warn" disabled>
+              Close All Duplicates
+              <span class="count-badge" id="duplicateBadge">0</span>
+            </button>
+            <button type="button" id="btnFreezeAll" class="btn btn--primary">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v18" />
+                <path d="M4.6 7.2l14.8 9.6" />
+                <path d="M19.4 7.2L4.6 16.8" />
+              </svg>
+              Freeze All Idle
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dup-strip" id="dupStrip" aria-labelledby="dupTitle" hidden>
+        <div class="dup-head">
+          <h2 id="dupTitle">Duplicate URLs</h2>
+          <span id="dupSummary"></span>
+        </div>
+        <ul class="dup-list" id="dupList"></ul>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <label class="search" for="search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.5 4.5" />
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Filter by title, URL, or domain"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Filter tabs"
+          />
+        </label>
+        <div class="toolbar-right">
+          <label class="sort" for="sort">
+            <span>Sort</span>
+            <select id="sort">
+              <option value="impact">Impact</option>
+              <option value="tabs">Most tabs</option>
+              <option value="saved">Most saved</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+          <span class="result-count" id="resultCount">&ndash;</span>
+        </div>
+      </section>
+
+      <section class="domains" id="domains" aria-label="Open tabs by domain">
+        <div class="state-card">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Reading tabs&hellip;</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        <strong>Estimates, not raw OS RAM.</strong> Chrome does not expose per-tab memory to
+        extensions, so TabPulse scores every tab from its frozen, focused, and media state, its idle
+        time, and a domain weight heuristic. Everything runs locally — no accounts, no network
+        calls, no analytics.
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

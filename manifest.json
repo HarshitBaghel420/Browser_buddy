@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "TabPulse",
+  "version": "1.0.0",
+  "description": "Group same-domain tabs, freeze idle ones, and see where your memory goes. Instant, local, zero dependencies.",
+  "permissions": ["tabs", "tabGroups"],
+  "action": {
+    "default_title": "TabPulse — tab health at a glance",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
